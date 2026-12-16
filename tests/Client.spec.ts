@@ -203,7 +203,7 @@ describe("Client", function () {
             const client = new Client("test_base_url", null, "test_language_A");
             const raw = "a > {:test1} && b = {:test2} || c = {:test3}";
 
-            const result = client.filter("a > {:test1} && b = {:test2} || c = {:test3}", {
+            const result = client.filter(raw, {
                 test1: "{:test2}",
                 test2: "{:test1}",
                 test3: "{:test3}",
