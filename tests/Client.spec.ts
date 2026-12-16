@@ -26,9 +26,9 @@ describe("Client", function () {
         test("Should create a properly configured http client instance", function () {
             const client = new Client("test_base_url", null, "test_language");
 
-            assert.equal(client.baseURL, "test_base_url");
+            assert.strictEqual(client.baseURL, "test_base_url");
             assert.instanceOf(client.authStore, LocalAuthStore);
-            assert.equal(client.lang, "test_language");
+            assert.strictEqual(client.lang, "test_language");
         });
 
         test("Should load all api resources", async function () {
@@ -59,11 +59,11 @@ describe("Client", function () {
             assert.instanceOf(service1, RecordService);
             assert.instanceOf(service2, RecordService);
             assert.instanceOf(service3, RecordService);
-            assert.equal(service1, service3);
-            assert.notEqual(service1, service2);
-            assert.equal(service1.baseCrudPath, "/api/collections/test1/records");
-            assert.equal(service2.baseCrudPath, "/api/collections/test2/records");
-            assert.equal(service3.baseCrudPath, "/api/collections/test1/records");
+            assert.strictEqual(service1, service3);
+            assert.notStrictEqual(service1, service2);
+            assert.strictEqual(service1.baseCrudPath, "/api/collections/test1/records");
+            assert.strictEqual(service2.baseCrudPath, "/api/collections/test2/records");
+            assert.strictEqual(service3.baseCrudPath, "/api/collections/test1/records");
         });
     });
 
@@ -71,13 +71,13 @@ describe("Client", function () {
         test("Should properly concatenate path to baseURL", function () {
             // with trailing slash
             const client1 = new Client("test_base_url/");
-            assert.equal(client1.buildURL("test123"), "test_base_url/test123");
-            assert.equal(client1.buildURL("/test123"), "test_base_url/test123");
+            assert.strictEqual(client1.buildURL("test123"), "test_base_url/test123");
+            assert.strictEqual(client1.buildURL("/test123"), "test_base_url/test123");
 
             // no trailing slash
             const client2 = new Client("test_base_url");
-            assert.equal(client2.buildURL("test123"), "test_base_url/test123");
-            assert.equal(client2.buildURL("/test123"), "test_base_url/test123");
+            assert.strictEqual(client2.buildURL("test123"), "test_base_url/test123");
+            assert.strictEqual(client2.buildURL("/test123"), "test_base_url/test123");
         });
 
         test("Should construct an absolute url if window.location is defined", function () {
@@ -91,11 +91,11 @@ describe("Client", function () {
             // with empty base url
             {
                 const client = new Client("");
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("test123"),
                     "https://example.com/sub/test123",
                 );
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("/test123"),
                     "https://example.com/sub/test123",
                 );
@@ -104,11 +104,11 @@ describe("Client", function () {
             // relative base url with starting slash
             {
                 const client = new Client("/a/b/");
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("test123"),
                     "https://example.com/a/b/test123",
                 );
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("/test123"),
                     "https://example.com/a/b/test123",
                 );
@@ -117,11 +117,11 @@ describe("Client", function () {
             // relative base url with parent path traversal
             {
                 const client = new Client("../a/b/");
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("test123"),
                     "https://example.com/sub/../a/b/test123",
                 );
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("/test123"),
                     "https://example.com/sub/../a/b/test123",
                 );
@@ -130,11 +130,11 @@ describe("Client", function () {
             // relative base url without starting slash
             {
                 const client = new Client("a/b/");
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("test123"),
                     "https://example.com/sub/a/b/test123",
                 );
-                assert.equal(
+                assert.strictEqual(
                     client.buildURL("/test123"),
                     "https://example.com/sub/a/b/test123",
                 );
@@ -143,15 +143,15 @@ describe("Client", function () {
             // with explicit HTTP absolute base url
             {
                 const client = new Client("http://example2.com");
-                assert.equal(client.buildURL("test123"), "http://example2.com/test123");
-                assert.equal(client.buildURL("/test123"), "http://example2.com/test123");
+                assert.strictEqual(client.buildURL("test123"), "http://example2.com/test123");
+                assert.strictEqual(client.buildURL("/test123"), "http://example2.com/test123");
             }
 
             // with explicit HTTPS absolute base url and trailing slash
             {
                 const client = new Client("https://example2.com/");
-                assert.equal(client.buildURL("test123"), "https://example2.com/test123");
-                assert.equal(client.buildURL("/test123"), "https://example2.com/test123");
+                assert.strictEqual(client.buildURL("test123"), "https://example2.com/test123");
+                assert.strictEqual(client.buildURL("/test123"), "https://example2.com/test123");
             }
         });
     });
@@ -179,14 +179,14 @@ describe("Client", function () {
             const client = new Client("test_base_url", null, "test_language_A");
             const raw = "a > {:test1} && b = {:test2} || c = {:test2}";
 
-            assert.equal(client.filter(raw), raw);
+            assert.strictEqual(client.filter(raw), raw);
         });
 
         test("filter expression with empty params", function () {
             const client = new Client("test_base_url", null, "test_language_A");
             const raw = "a > {:test1} && b = {:test2} || c = {:test2}";
 
-            assert.equal(client.filter(raw, {}), raw);
+            assert.strictEqual(client.filter(raw, {}), raw);
         });
 
         test("filter expression with partial params and special regex chars", function () {
@@ -196,7 +196,7 @@ describe("Client", function () {
                 test2: `test$$`, // last chars ensure correct special chars replacement
             });
 
-            assert.equal(result, `a > {:test1} && b = "test$$" || c = "test$$"`);
+            assert.strictEqual(result, `a > {:test1} && b = "test$$" || c = "test$$"`);
         });
 
         test("filter with param values matching the placeholders (regex chaining)", function () {
@@ -209,7 +209,7 @@ describe("Client", function () {
                 test3: "{:test3}",
             });
 
-            assert.equal(result, `a > "{:test2}" && b = "{:test1}" || c = "{:test3}"`);
+            assert.strictEqual(result, `a > "{:test2}" && b = "{:test1}" || c = "{:test3}"`);
         });
 
         test("filter expression with all placeholder types", function () {
@@ -265,7 +265,7 @@ describe("Client", function () {
                 raw += `${key}={:${key}}`;
             }
 
-            assert.equal(
+            assert.strictEqual(
                 client.filter(raw, params),
                 `test0=null || test1="a'b'c'\\"\\n\\\\" || test2=null || test3=true || test4=false || test5=123 || test6=-123.45 || test7=123.45 || test8="2023-10-18 07:11:12.000Z" || test9="[1,2,3,\\"test'12\\\\\\"3\\"]" || test10="{\\"a\\":\\"test'123\\"}" || test11="a\\"b" || test12=123 || test13="[1,\\"a\\\\\\"b\\"]" || test14="{\\"a\\":\\"a\\\\\\"b\\"}"`,
             );
@@ -287,7 +287,7 @@ describe("Client", function () {
                 method: "POST",
                 url: "test_base_url/123?queryA=456",
                 additionalMatcher: (_, config: any): boolean => {
-                    assert.equal(config.body, `{"test":123}`);
+                    assert.strictEqual(config.body, `{"test":123}`);
                     return true;
                 },
                 replyCode: 200,
@@ -298,7 +298,7 @@ describe("Client", function () {
                 method: "PUT",
                 url: "test_base_url/123?queryA=456",
                 additionalMatcher: (_, config: any): boolean => {
-                    assert.equal(config.body, `{"test":123}`);
+                    assert.strictEqual(config.body, `{"test":123}`);
                     return true;
                 },
                 replyCode: 200,
@@ -349,10 +349,10 @@ describe("Client", function () {
                         '{"roles":["a","b"]}',
                         '{"json":null}',
                     ]);
-                    assert.equal(config.body.getAll("files").length, 2);
-                    assert.equal(config.body.getAll("files")[0].size, 2);
-                    assert.equal(config.body.getAll("files")[1].size, 1);
-                    assert.equal(config.body.has("skip"), false);
+                    assert.strictEqual(config.body.getAll("files").length, 2);
+                    assert.strictEqual(config.body.getAll("files")[0].size, 2);
+                    assert.strictEqual(config.body.getAll("files")[1].size, 1);
+                    assert.strictEqual(config.body.has("skip"), false);
 
                     return true;
                 },
@@ -439,7 +439,7 @@ describe("Client", function () {
             ];
             for (let testCase of testCases) {
                 const responseData = await testCase[0];
-                assert.equal(responseData, testCase[1]);
+                assert.strictEqual(responseData, testCase[1]);
             }
         });
 
@@ -498,7 +498,7 @@ describe("Client", function () {
                 },
             });
 
-            assert.equal(called, 1);
+            assert.strictEqual(called, 1);
         });
 
         test("Should trigger the before hook", async function () {
@@ -527,7 +527,7 @@ describe("Client", function () {
             });
 
             const response = await client.send("/old", { method: "GET" });
-            assert.equal(response, "123");
+            assert.strictEqual(response, "123");
         });
 
         test("Should trigger the async before hook", async function () {
@@ -558,7 +558,7 @@ describe("Client", function () {
             });
 
             const response = await client.send("/old", { method: "GET" });
-            assert.equal(response, "123");
+            assert.strictEqual(response, "123");
         });
 
         test("Should trigger the after hook", async function () {
@@ -588,7 +588,7 @@ describe("Client", function () {
 
             // will be replaced with /new
             const responseSuccess = await client.send("/success", { method: "GET" });
-            assert.equal(responseSuccess, "789");
+            assert.strictEqual(responseSuccess, "789");
 
             const responseFailure = client.send("/failure", { method: "GET" });
             await expect(responseFailure).rejects.toThrow();
