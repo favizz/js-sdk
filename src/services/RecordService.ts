@@ -579,7 +579,7 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
 
         function cleanup() {
             eagerDefaultPopup?.close();
-            realtime.unsubscribe();
+            void realtime.unsubscribe();
         }
 
         const requestKeyOptions: SendOptions = {};
