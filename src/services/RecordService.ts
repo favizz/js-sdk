@@ -577,9 +577,9 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
         // initialize a one-off realtime service
         const realtime = new RealtimeService(this.client);
 
-        function cleanup() {
+        async function cleanup() {
             eagerDefaultPopup?.close();
-            void realtime.unsubscribe();
+            await realtime.unsubscribe();
         }
 
         const requestKeyOptions: SendOptions = {};
