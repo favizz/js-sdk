@@ -601,7 +601,7 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
 
                 const redirectURL = this.client.buildURL("/api/oauth2-redirect");
 
-                return new Promise(async (resolve, reject) => {
+                return new Promise((resolve, reject) => {
                     // find the AbortController associated with the current request key (if any)
                     const cancelController = requestKey
                         ? this.client["cancelControllers"]?.[requestKey]
@@ -631,7 +631,7 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
                     };
 
                     try {
-                        await realtime.subscribe("@oauth2", async (e) => {
+                    realtime.subscribe("@oauth2", async (e) => {
                             const oldState = realtime.clientId;
 
                             try {
@@ -699,7 +699,7 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
                                 }
                             };
 
-                        await urlCallback(url);
+                        urlCallback(url);
                     } catch (err) {
                         // reset the cancelController listener in case the request key is reused
                         if (cancelController?.signal?.onabort) {
