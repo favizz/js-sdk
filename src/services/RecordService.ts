@@ -572,6 +572,9 @@ export class RecordService<M = RecordModel> extends CrudService<M> {
         let eagerDefaultPopup: Window | null = null;
         if (!config.urlCallback) {
             eagerDefaultPopup = openBrowserPopup(undefined);
+            if (eagerDefaultPopup === null) {
+                // Ignore popup blocking / void requirement for unawaited return or optional handling
+            }
         }
 
         // initialize a one-off realtime service
