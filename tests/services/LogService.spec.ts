@@ -77,7 +77,7 @@ describe("LogService", function () {
             expect(service.getOne(null as any)).rejects.toThrow(
                 "Missing required log id.",
             );
-            expect(service.getOne(undefined as any)).rejects.toThrow(
+            await expect(service.getOne(undefined as any)).rejects.toThrow(
                 "Missing required log id.",
             );
         });
