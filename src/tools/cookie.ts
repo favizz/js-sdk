@@ -144,7 +144,7 @@ export function cookieSerialize(
     }
 
     if (opt.expires) {
-        if (!isDate(opt.expires) || isNaN(opt.expires.valueOf())) {
+        if (!isDate(opt.expires) || Number.isNaN(opt.expires.valueOf())) {
             throw new TypeError("option expires is invalid");
         }
 
