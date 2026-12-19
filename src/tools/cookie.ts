@@ -120,7 +120,7 @@ export function cookieSerialize(
     if (opt.maxAge != null) {
         const maxAge = opt.maxAge - 0;
 
-        if (isNaN(maxAge) || !isFinite(maxAge)) {
+        if (isNaN(maxAge) || !Number.isFinite(maxAge)) {
             throw new TypeError("option maxAge is invalid");
         }
 
