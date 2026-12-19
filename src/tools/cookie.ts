@@ -12,7 +12,7 @@
  * field-vchar   = VCHAR / obs-text
  * obs-text      = %x80-FF
  */
-const fieldContentRegExp = /^[\u0009\u0020-\u007e\u0080-\u00ff]+$/;
+const fieldContentRegExp = /^[\t\u0020-\u007e\u0080-\u00ff]+$/;
 
 export interface ParseOptions {
     decode?: (val: string) => string;
