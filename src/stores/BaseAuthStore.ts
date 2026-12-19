@@ -138,7 +138,7 @@ export class BaseAuthStore {
         try {
             data = JSON.parse(rawData);
             // normalize
-            if (typeof data === null || typeof data !== "object" || Array.isArray(data)) {
+            if (data === null || typeof data !== "object" || Array.isArray(data)) {
                 data = {};
             }
         } catch (_) {}
